@@ -1,0 +1,598 @@
+/* Nautica — site-wide styles.
+   Colors, type and spacing follow the approved design. */
+
+/* self-hosted fonts (SIL Open Font License: assets/fonts/OFL-*.txt) */
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;
+  src:url(../fonts/instrument-sans-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;
+  src:url(../fonts/instrument-sans-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 400;font-display:swap;
+  src:url(../fonts/newsreader-latin-ext.woff2) format('woff2');
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:300 400;font-display:swap;
+  src:url(../fonts/newsreader-latin.woff2) format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --paper:#F7F6F3; --white:#FFFFFF; --mist:#ECEFF1; --ink:#1C2329; --ink-2:#5B666E; --line:#D9DDE0;
+  --blue:#1E5BC6; --blue-d:#174A9F; --wa:#25D366; --wa-d:#1EBE5B;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  /* shared container: one width for header, sections and footer, so everything stays aligned.
+     Up to ~1360px the layout is unchanged; above that the content widens up to 1520px
+     (1680px minus the gutters), instead of stopping at 1232px. */
+  --wrap-max:1680px; --gutter:clamp(20px,4vw,80px); --ease:cubic-bezier(.2,.7,.2,1);
+  /* motion: three durations and two easing curves for the whole site */
+  --t-1:.18s;  /* immediate feedback: color, background, press */
+  --t-2:.38s;  /* underlines, arrows, menu */
+  --t-3:.7s;   /* photos, scroll reveal, gallery transitions */
+  --ease-io:cubic-bezier(.45,0,.2,1);
+}
+body{margin:0;background:var(--paper)}
+.nx,.nx *{box-sizing:border-box}
+.nx{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100%}
+.nx a{color:inherit}
+.nx a:focus-visible,.nx button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.nx h1,.nx h2,.nx h3,.nx h4,.nx p,.nx dl,.nx dd{margin:0}
+.wrap{max-width:var(--wrap-max);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* "Skip to content" link: visible only on keyboard focus */
+.skip{position:absolute;left:12px;top:-200px;z-index:50;background:var(--ink);color:#fff!important;padding:12px 18px;border-radius:3px;font:500 15px/1 var(--sans);text-decoration:none}
+.skip:focus{top:12px}
+
+/* typography */
+.h1{font-family:var(--serif);font-weight:300;font-size:clamp(44px,5.4vw,76px);line-height:1.04;letter-spacing:-.025em}
+.h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,48px);line-height:1.1;letter-spacing:-.02em}
+.h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.15;letter-spacing:-.01em}
+.meta{font-size:14.5px;color:var(--ink-2)}
+.cap{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.price{font-weight:500;font-size:20px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-md{font-weight:500;font-size:26px;letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price-lg{font-size:32px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.lead{font-size:19px;color:var(--ink-2);max-width:52ch}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:20;background:rgba(247,246,243,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{font-family:var(--serif);font-size:28px;letter-spacing:-.02em;text-decoration:none}
+.nav{display:flex;gap:36px;align-items:center}
+.nav a{font-size:15px;text-decoration:none;position:relative;padding:4px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform var(--t-2) var(--ease)}
+.nav a[aria-current]::after{transform:scaleX(1)}
+@media (hover:hover){ .nav a:hover::after{transform:scaleX(1)} }   /* hover only with a mouse (does not stick on touch) */
+.nav a.btn::after{display:none}
+.nav a.btn{padding:0 18px}
+.nav a:not(.btn){transition:color var(--t-1)}
+@media (hover:hover){ .nav a:not(.btn):hover{color:var(--blue)} }
+
+/* mobile menu: same links, opened by a button (below 960px only) */
+.mnu-b{display:none;align-items:center;gap:10px;height:40px;padding:0 4px 0 2px;background:none;border:0;font:500 14px/1 var(--sans);color:var(--ink);cursor:pointer}
+.mnu-i{position:relative;width:18px;height:10px}
+.mnu-i::before,.mnu-i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform var(--t-2) var(--ease),top var(--t-2) var(--ease)}
+.mnu-i::before{top:0}.mnu-i::after{top:8.5px}
+.mnu-b[aria-expanded="true"] .mnu-i::before{top:4.25px;transform:rotate(45deg)}
+.mnu-b[aria-expanded="true"] .mnu-i::after{top:4.25px;transform:rotate(-45deg)}
+.mnu{display:none}
+.mnu-in{overflow:hidden}
+.mnu ul{margin:0;padding:8px 0 20px;list-style:none}
+.mnu li{border-bottom:1px solid var(--line)}
+.mnu li a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-family:var(--serif);font-size:24px;letter-spacing:-.01em;text-decoration:none}
+.mnu li a i{font-style:normal;font-family:var(--sans);font-size:16px;color:var(--ink-2);transition:transform var(--t-2) var(--ease)}
+@media (hover:hover){ .mnu li a:hover i{transform:translateX(4px)} }
+
+/* buttons and action links (blue = action; green = WhatsApp only) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 24px;background:var(--blue);color:#fff!important;font:500 15px/1 var(--sans);text-decoration:none;border:0;border-radius:3px;cursor:pointer;transition:background var(--t-1),transform var(--t-1)}
+@media (hover:hover){ .btn:hover{background:var(--blue-d)} }
+.btn:active{transform:translateY(1px)}
+.btn span[aria-hidden]{display:inline-block;transition:transform var(--t-2) var(--ease)}
+@media (hover:hover){ .btn:hover span[aria-hidden]{transform:translateX(4px)} }
+.btn-sm{height:40px;padding:0 18px;font-size:14px}
+.btn{white-space:nowrap}
+.btn .hs{margin-right:-6px}
+.btn-block{width:100%}
+.btn.btn-wa{background:var(--wa);color:var(--ink)!important}
+@media (hover:hover){ .btn.btn-wa:hover{background:var(--wa-d)} }
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px;color:var(--blue)!important;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font-family:var(--sans)}
+.more{transition:color var(--t-1)}
+.more i{font-style:normal;display:inline-block;transition:transform var(--t-2) var(--ease)}
+@media (hover:hover){
+  .more:hover i{transform:translateX(5px)}
+  .more:hover{color:var(--blue-d)!important}
+}
+
+/* photo (and the neutral background shown while it loads) */
+.ph{position:relative;width:100%;aspect-ratio:3/2;background-color:#E3E7EA;overflow:hidden;
+  background-image:linear-gradient(to top right,transparent calc(50% - .5px),rgba(28,35,41,.13) 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),rgba(28,35,41,.13) 50%,transparent calc(50% + .5px))}
+img.ph{display:block;object-fit:cover}
+.ph.dark{background-color:#7D8A93;background-image:linear-gradient(to top right,transparent calc(50% - .5px),rgba(255,255,255,.22) 50%,transparent calc(50% + .5px)),linear-gradient(to bottom right,transparent calc(50% - .5px),rgba(255,255,255,.22) 50%,transparent calc(50% + .5px))}
+.stack{position:relative;overflow:hidden;aspect-ratio:3/2;background:#E3E7EA}
+.stack .ph{position:absolute;inset:0;height:100%;aspect-ratio:auto;transition:transform .9s var(--ease),opacity .5s var(--ease-io)}
+.stack .b{opacity:0}
+/* card title: underline that grows from the left (also on two lines) */
+.stretch{text-decoration:none;background:linear-gradient(currentColor,currentColor) left 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size var(--t-2) var(--ease)}
+.stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.stretch:focus-visible{background-size:100% 1px}
+.hv{position:relative}
+/* hover effects only where a mouse exists: nothing sticks on touch and nothing depends on them */
+@media (hover:hover){
+  .hv:hover .stack .ph{transform:scale(1.03)}
+  .hv:hover .stack .b{opacity:1}
+  .hv:hover .stretch{background-size:100% 1px}
+  .hv:hover .more i{transform:translateX(5px)}
+}
+
+/* spec sheet */
+.facts{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid var(--line)}
+.facts>div{padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:2px}
+.facts dd{font-size:17px;font-variant-numeric:tabular-nums}
+.sl{margin:0;border-top:1px solid var(--line)}
+.sl>div{display:flex;justify-content:space-between;gap:24px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sl dt{color:var(--ink-2);font-size:15px}
+.sl dd{text-align:right;font-variant-numeric:tabular-nums;font-size:15.5px}
+
+/* sections */
+.sec{padding-block:clamp(64px,8vw,112px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
+
+/* home — hero */
+.hero{position:relative;margin-bottom:56px}
+/* hero photo: <picture> with a desktop version and a mobile crop.
+   Focal point set in the HTML: style="--foco:50% 50%; --foco-celular:50% 50%" */
+.hero-pic{display:block;overflow:hidden;background:#7D8A93}
+.hero-pic img{display:block;width:100%;height:clamp(480px,50vw,700px);object-fit:cover;object-position:var(--foco,50% 50%)}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(14,20,25,.66) 0,rgba(14,20,25,0) 60%);pointer-events:none}
+/* light photo behind the title: also darkens the text side */
+.hero .scrim.esq{background:linear-gradient(to right,rgba(14,20,25,.6) 0,rgba(14,20,25,.32) 38%,rgba(14,20,25,0) 62%),linear-gradient(to top,rgba(14,20,25,.66) 0,rgba(14,20,25,0) 60%)}
+.hero-in{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:104px;color:#fff}
+.hero-in .h1{max-width:16ch}.hero-in p{margin-top:18px;max-width:46ch;font-size:19px;color:#F1F4F6}
+.dock-w{position:absolute;left:0;right:0;bottom:0;transform:translateY(50%)}
+.dock{display:flex;justify-content:space-between;align-items:center;gap:24px;background:var(--white);padding:20px 24px 20px 28px;border:1px solid var(--line);border-radius:3px}
+.dock strong{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.01em}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--line)}
+.trust>div{padding:28px 32px 28px 0}.trust>div+div{padding-left:32px;border-left:1px solid var(--line)}
+.trust h2{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;margin-bottom:4px}
+.fc-t{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+
+/* home — featured: one tall main image + two secondary ones, top and bottom aligned */
+.pc{display:grid;grid-template-columns:5fr 2fr;grid-template-rows:auto auto;gap:40px 32px}
+.pc .m{grid-row:1/3;display:flex;flex-direction:column}
+.pc .m .stack{flex:1;aspect-ratio:auto;min-height:360px}
+.pc .fc-t{min-height:104px;align-items:flex-start}
+.pc .s .fc-t{flex-direction:column;gap:6px}
+
+/* home — buy or sell: one set, rows aligned across both paths */
+.sell{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr auto}
+.sp{grid-row:1/6;display:grid;grid-template-rows:subgrid;padding-right:clamp(32px,2.5vw,40px)}
+.sp+.sp{padding-right:0;padding-left:clamp(32px,2.5vw,40px);border-left:1px solid var(--line)}
+.sp .cap{margin-top:22px}
+.sp .h3{margin-top:6px}
+.sp p{margin:10px 0 22px;max-width:64ch;color:var(--ink-2)}
+.sp .more{align-self:end;justify-self:start}
+
+.contact{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end}
+.home .contact{align-items:center}   /* Home only: the WhatsApp set is centred against the text */
+/* contact — WhatsApp set: icon + label, phone number and button read as one block */
+.ct-wa{display:flex;flex-direction:column;align-items:flex-start;padding:8px 0 8px clamp(32px,4vw,64px);border-left:1px solid var(--line)}
+.ct-wa .ct-id{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
+.ct-wa .ct-id svg{width:22px;height:22px;flex:none}
+.ct-wa .ct-id .cap{margin:0}
+.ct-wa .ct-tel{margin:14px 0 22px;font:300 clamp(30px,2.6vw,40px)/1.1 var(--serif);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+
+/* footer: brand · navigation · contact, plus the bottom strip (rights, notice, back to top) */
+.ft{background:var(--ink);color:#C9D0D5}
+.ft a{text-decoration:none}
+.ft a:focus-visible{outline-color:#E6EAED}  /* light outline: contrast ≥ 3:1 on graphite */
+.ft-grid{display:grid;grid-template-columns:minmax(0,1fr) auto auto;padding-block:88px 72px}
+.ft-grid>*{padding-inline:clamp(56px,6vw,112px)}
+.ft-grid>:first-child{padding-left:0}
+.ft-grid>:last-child{padding-right:0}
+.ft-grid>*+*{border-left:1px solid rgba(255,255,255,.1)}
+.ft .logo{display:inline-block;color:#fff;font-size:40px;font-weight:300;line-height:1}
+.ft-brand p{margin-top:22px;max-width:34ch;font-size:16px;line-height:1.65;color:#AEB8BF}
+.ft .ft-selos{display:flex;flex-wrap:wrap;margin-top:32px}
+.ft .ft-selos li{padding:0;font:500 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#8E9AA3}
+.ft .ft-selos li:not(:last-child)::after{content:"·";margin:0 10px;color:#5B666E}
+.ft .ft-h{margin:6px 0 24px;font:500 12px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:#8E9AA3}
+.ft .ft-h::before{content:"";display:block;width:24px;height:2px;margin-bottom:14px;background:var(--blue)}
+.ft ul{margin:0;padding:0;list-style:none}
+.ft li{margin:0;font-size:16.5px;line-height:1.4;color:#E6EAED}
+.ft li a{display:inline-block;padding-block:7px}
+.ft li a,.ft-legal a{background:linear-gradient(currentColor,currentColor) left calc(100% - 4px)/0 1px no-repeat;transition:background-size var(--t-2) var(--ease),color var(--t-1)}
+.ft-legal a{background-position:left 100%;padding-bottom:2px}
+@media (hover:hover){ .ft li a:hover,.ft-legal a:hover{background-size:100% 1px;color:#fff} }
+.ft-ct .ft-lbl{font-size:13px;color:#8E9AA3}
+.ft-ct .ft-tel{margin:6px 0 0;font:300 32px/1.1 var(--serif);letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.ft-ct .ft-tel+.btn{margin-top:26px}
+.ft-ct .ft-nota{margin-top:14px;font-size:13.5px;color:#8E9AA3}
+.ft-legal{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:10px 48px;padding-block:26px 32px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;line-height:1.55;color:#8E9AA3}
+.ft-legal .ft-copy{color:#AEB8BF;white-space:nowrap}
+.ft-legal .ft-aviso{max-width:72ch}
+
+/* catalog */
+.cat-head{padding-block:48px 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.crumb{font-size:14px;color:var(--ink-2);margin-bottom:12px}.crumb a{text-decoration:none;transition:color var(--t-1)}
+@media (hover:hover){ .crumb a:hover{color:var(--blue)} }
+/* the list fades in briefly on page load, items in sequence */
+.vw>*{animation:rise .55s var(--ease) both}
+.vw>:nth-child(2){animation-delay:.07s}
+.vw>:nth-child(3){animation-delay:.14s}
+.row{display:grid;grid-template-columns:7fr 5fr;gap:48px;padding-block:48px;border-top:1px solid var(--line)}
+.row-i{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.row-i p.d{color:var(--ink-2);margin-top:12px;max-width:42ch}
+.row-b{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding-top:56px;border-top:1px solid var(--line)}
+.note{font-size:13.5px;color:var(--ink-2);padding-block:32px 8px;border-top:1px solid var(--line);margin-top:24px}
+
+/* boat page — gallery: large main photo on the left + the next two stacked on the right.
+   One navigation (arrows and counter on the main photo) moves the whole set; all three change together
+   with the same cross-fade and scale settle. Frame sizes never change.
+   Photos come from the <ul class="galeria-fotos"> list in the page HTML (built by gallery.js). */
+.gm{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px;touch-action:pan-y}
+.g-main{grid-row:1/3;position:relative;aspect-ratio:3/2;background:var(--mist);container-type:size;overflow:hidden}
+.slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity var(--t-3) var(--ease-io),transform var(--t-3) var(--ease)}
+.slide.bf,.slide.af{transform:scale(1.03)}
+.slide.on{opacity:1;transform:none}
+.slide img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}  /* the main photo is shown uncropped */
+.g-sec{position:relative;display:block;overflow:hidden;padding:0;margin:0;border:0;border-radius:0;background:#E3E7EA;cursor:pointer;font:inherit;text-align:left}
+.g-cell{position:absolute;inset:0;opacity:0;transition:opacity var(--t-3) var(--ease-io),transform var(--t-3) var(--ease)}
+.g-cell.bf,.g-cell.af{transform:scale(1.04)}
+.g-cell.on{opacity:1;transform:none}
+.g-cell img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+@media (hover:hover){ .g-sec:hover .g-cell img{transform:scale(1.04)} }
+.g-sec:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* single, discreet control in the corner of the main photo */
+.g-ctl{position:absolute;right:16px;bottom:16px;z-index:2;display:flex;align-items:center;gap:2px;padding:4px;background:rgba(255,255,255,.94);border-radius:3px}
+.gcount{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:64px;text-align:center}
+.garr{width:40px;height:40px;display:grid;place-items:center;padding:0;background:transparent;border:0;border-radius:2px;color:var(--ink);cursor:pointer;transition:background var(--t-1),transform var(--t-1)}
+.garr svg{transition:transform var(--t-2) var(--ease)}
+@media (hover:hover){   /* mouse only: on touch the hover background would stick to the arrow */
+  .garr:hover{background:var(--mist)}
+  .garr.l:hover svg{transform:translateX(-3px)}.garr.r:hover svg{transform:translateX(3px)}
+}
+.garr:active{transform:translateY(1px)}
+.gcap{margin:14px 0 0}
+/* fewer than 3 photos: no repeated photo across positions */
+.gm.n1{grid-template-columns:minmax(0,1fr)}
+.gm.n1 .g-ctl{display:none}
+.gm.n2 .g-sec{grid-row:1/3}
+/* gallery videos (gallery.js): the cover sits in the slide like a photo; the <video> is created only on play.
+   Vertical videos are shown whole (contain), centred with neutral side margins; never cropped or stretched. */
+.g-cell.vid img{object-fit:contain}
+.g-cell.vid::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8.5 5.5v13l10-6.5z' fill='%231C2329'/%3E%3C/svg%3E") 55% 50%/18px no-repeat;pointer-events:none}
+.g-video{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;object-fit:contain;background:var(--mist);opacity:0;pointer-events:none}
+.g-main.rodando .g-video{opacity:1}
+.g-play{position:absolute;inset:0;z-index:1;display:grid;place-items:center;width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:var(--ink);cursor:pointer}
+.g-play[hidden]{display:none}
+.g-play-ic{width:68px;height:68px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.94);transition:opacity var(--t-2),transform var(--t-2) var(--ease)}
+.g-play .ic-play{margin-left:3px}
+.g-play .ic-pause,.g-main.tocando .g-play .ic-play{display:none}
+.g-main.tocando .g-play .ic-pause{display:block}
+.g-main.tocando .g-play-ic{opacity:0}
+@media (hover:hover){
+  .g-play:hover .g-play-ic{transform:scale(1.05)}
+  .g-main.tocando .g-play:hover .g-play-ic{opacity:1}
+}
+.g-play:focus-visible{outline:2px solid var(--blue);outline-offset:-6px}
+.g-main.tocando .g-play:focus-visible .g-play-ic{opacity:1}
+.g-prog{position:absolute;left:0;right:0;bottom:0;z-index:1;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
+.g-main.rodando .g-prog{opacity:1}
+
+/* without JavaScript: photos are listed in sequence */
+.galeria-fotos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.galeria-fotos img{display:block;width:100%;height:auto;background:var(--mist)}
+.js .galeria-fotos{display:none}
+
+.keys{display:grid;grid-template-columns:repeat(5,1fr);border-block:1px solid var(--line);margin-top:40px}
+.keys>div{padding:20px 20px 20px 0}.keys>div+div{padding-left:20px;border-left:1px solid var(--line)}
+.keys dd{font-size:21px;font-family:var(--serif);letter-spacing:-.01em}
+.keys dt{margin-bottom:2px}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:72px;align-items:start;padding-block:56px 80px}
+.desc p{max-width:62ch;margin-bottom:16px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;margin-top:56px}
+.specs h3{margin-bottom:12px}
+.eq{columns:2;column-gap:40px;margin:0;padding:0;list-style:none;font-size:15.5px}
+.eq li{padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+/* equipment grouped by category: small label + list, in two columns */
+.equip{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px;margin-top:28px}
+.equip .cap{margin-bottom:6px}
+.equip .eq{columns:1;border-top:1px solid var(--line)}
+.aviso-demo{margin:0 0 20px;padding:12px 16px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:3px;font-size:14.5px;line-height:1.5;color:var(--ink)}
+.panel{position:sticky;top:96px;background:var(--white);border:1px solid var(--line);border-radius:3px;padding:28px;display:flex;flex-direction:column;gap:16px}
+.panel .st{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink)}
+.panel .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+/* sold boat: replace "Disponível" with <span class="st vendida">Vendida</span> */
+.panel .st.vendida{color:var(--ink-2)}
+.panel .st.vendida::before{background:none;box-shadow:inset 0 0 0 1.5px var(--ink-2)}
+.panel small{font-size:13px;line-height:1.5;color:var(--ink-2)}
+.mbar{display:none}
+
+/* motion — opacity and transform only.
+   1) On load: .up (top title and text); the top photo settles slowly.
+   2) On scroll: .rv (the element fades in) and .st (its children fade in one after another). main.js
+      adds .mo to .nx and marks .in when the element reaches the viewport (IntersectionObserver, once).
+      Without script, or with reduced motion, .mo is never set and everything is visible. */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes settle{from{transform:scale(1.045)}}
+.up{animation:rise .8s var(--ease) both}.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}
+.hero-pic img{animation:settle 1.8s var(--ease) both}
+.nx.mo .rv,.nx.mo .st>*{transition:opacity var(--t-3) var(--ease),transform var(--t-3) var(--ease);transition-delay:calc(var(--i,0) * 80ms)}
+.nx.mo .rv:not(.in),.nx.mo .st:not(.in)>*{opacity:0;transform:translateY(18px)}
+.nx.mo .rv:not(.in) .stack .ph:not(.b){transform:scale(1.04)}
+.nx.mo .rv.foco,.nx.mo .st.foco>*{transition:none}  /* focused by keyboard before revealing: show immediately */
+/* in-page anchors: smooth scroll, offset by the fixed header */
+@media (prefers-reduced-motion:no-preference){html:has(.nx){scroll-behavior:smooth}}
+.nx [id]{scroll-margin-top:88px}
+.st>:nth-child(2),.pc>.rv:nth-child(2),.sell>.rv:nth-child(2),.two>.rv:nth-child(2){--i:1}
+.st>:nth-child(3),.pc>.rv:nth-child(3){--i:2}
+.st>:nth-child(4){--i:3}.st>:nth-child(n+5){--i:4}
+/* ——— touch feedback ———
+   Removes the browser's default grey/blue tap highlight (which painted the whole card); instead,
+   the same language as hover, only while the finger is down and without delay. Touch screens only. */
+.nx a,.nx button{-webkit-tap-highlight-color:transparent}
+@media (hover:none){
+  .btn:active{background:var(--blue-d);transition-duration:0s}
+  .btn.btn-wa:active{background:var(--wa-d)}
+  .more:active{color:var(--blue-d)!important;transition-duration:0s}
+  .hv:active .stretch{background-size:100% 1px;transition-duration:.12s}
+  .nav a:not(.btn):active,.crumb a:active{color:var(--blue);transition-duration:0s}
+  .mnu li a:active i{transform:translateX(4px);transition-duration:.12s}
+  .ft li a:active,.ft-legal a:active{color:#fff;background-size:100% 1px;transition-duration:.12s}
+}
+/* scroll reveal on mobile: shorter offset and faster, so it never feels slow */
+@media (max-width:600px){
+  .nx.mo .rv,.nx.mo .st>*{transition-duration:.55s;transition-delay:calc(var(--i,0) * 50ms)}
+  .nx.mo .rv:not(.in),.nx.mo .st:not(.in)>*{transform:translateY(10px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .nx *,.nx *::before,.nx *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* responsive */
+@media (max-width:960px){
+  .nav{gap:16px}
+  .nav a{display:none}.nav a.btn{display:inline-flex}
+  .mnu-b{display:inline-flex}
+  .mnu{display:grid;grid-template-rows:0fr;border-bottom:1px solid transparent;transition:grid-template-rows var(--t-2) var(--ease),border-color var(--t-2)}
+  .mnu.open{grid-template-rows:1fr;border-bottom-color:var(--line)}
+  .mnu-in{min-height:0;visibility:hidden;transition:visibility 0s var(--t-2)}
+  .mnu.open .mnu-in{visibility:visible;transition:none}
+  .mnu li{opacity:0;transform:translateY(-6px);transition:opacity var(--t-2) var(--ease),transform var(--t-2) var(--ease)}
+  .mnu.open li{opacity:1;transform:none}
+  .mnu.open li:nth-child(2){transition-delay:.04s}.mnu.open li:nth-child(3){transition-delay:.08s}.mnu.open li:nth-child(4){transition-delay:.12s}
+  .gm{gap:8px}
+  .g-ctl{right:10px;bottom:10px}
+  .ft-grid{grid-template-columns:1fr 1fr;padding-block:64px 56px}
+  .ft-grid>*{padding-inline:0}
+  .ft-brand{grid-column:1/-1;padding-bottom:40px;margin-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .ft-grid>*+*{border-left:0}
+  .ft-grid>.ft-ct{padding-left:40px;border-left:1px solid rgba(255,255,255,.1)}
+  .ft-legal{grid-template-columns:minmax(0,1fr) auto}
+  .ft-legal .ft-aviso{grid-column:1/-1;grid-row:2}
+  .sell,.contact,.row,.two,.detail,.specs,.trust{grid-template-columns:1fr}
+  .ct-wa{padding:0;border-left:0}
+  .trust>div,.trust>div+div{padding:20px 0;border-left:0}.trust>div+div{border-top:1px solid var(--line)}
+  .dock{flex-direction:column;align-items:flex-start}
+  .hero-in{padding-bottom:128px}
+  .pc{grid-template-columns:1fr 1fr}
+  .pc .m{grid-column:1/-1;grid-row:auto}
+  .pc .m .stack{flex:none;aspect-ratio:3/2;min-height:0}
+  .pc .fc-t{min-height:0}
+  .sell{grid-template-rows:none}
+  .sp{grid-row:auto;display:block;padding:0}
+  .sp+.sp{padding:40px 0 0;margin-top:40px;border-left:0;border-top:1px solid var(--line)}
+  .sp .more{display:inline-flex}
+  .keys{grid-template-columns:1fr 1fr}.keys>div{padding:16px 12px 16px 0}.keys>div+div{border-left:0;padding-left:0}
+  .panel{position:static}.eq{columns:1}
+  .equip{grid-template-columns:1fr;gap:32px}
+  .specs{gap:32px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;justify-content:space-between;align-items:center;gap:12px;background:var(--white);border-top:1px solid var(--line);padding:12px var(--gutter)}
+  /* the sticky bar never covers the end of the footer */
+  .com-barra .ft{padding-bottom:65px}
+}
+@media (max-width:600px){
+  .pc{grid-template-columns:1fr}
+  /* footer on mobile: same information, order and identity; tighter spacing,
+     two-column navigation and slightly larger small text */
+  .ft-grid{grid-template-columns:1fr;padding-block:48px 8px}
+  .ft .logo{font-size:36px}
+  .ft-brand{padding-bottom:28px;margin-bottom:0}
+  .ft-brand p{margin-top:16px}
+  .ft .ft-selos{margin-top:20px}
+  .ft .ft-selos li{font-size:13px}
+  .ft-grid>.ft-nav,.ft-grid>.ft-ct{padding:28px 0;border-left:0}
+  .ft-grid>.ft-ct{border-top:1px solid rgba(255,255,255,.1)}
+  .ft .ft-h{margin-bottom:12px;font-size:13px}
+  .ft-nav ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .ft li a{padding-block:11px}                           /* ~45px touch target */
+  .ft-ct .ft-lbl{font-size:14px}
+  .ft-ct .ft-tel{font-size:30px}
+  .ft-ct .ft-tel+.btn{margin-top:20px}
+  .ft-ct .btn-wa{width:100%;height:48px}
+  .ft-ct .ft-nota{font-size:14.5px}
+  .ft-legal{grid-template-columns:1fr;gap:12px;padding-block:24px 28px;font-size:14px}
+  .ft-legal .ft-aviso{grid-column:auto;grid-row:auto}
+  .ft-legal .ft-copy{white-space:normal}
+  .ft-legal a{justify-self:start;padding-block:12px;margin-block:-12px;background-position:left calc(100% - 12px)}   /* "Back to top": ~46px touch target */
+  .nav .btn-wa{padding:0 14px}
+  .nav .btn-wa .hs{display:none}
+  /* header touch targets of 44px, same drawing */
+  .mnu-b{height:44px}
+  .hdr .logo{padding-block:4px;margin-block:-4px}
+  .nav .btn-wa{position:relative}
+  .nav .btn-wa::before{content:"";position:absolute;inset:-2px 0}
+  /* mobile: main photo full width; the next two side by side below it */
+  .gm{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:6px}
+  .g-main{grid-column:1/-1;grid-row:auto}
+  .g-sec{aspect-ratio:3/2}
+  .gm.n2 .g-sec{grid-row:auto}
+  .g-ctl{right:8px;bottom:8px;padding:2px}
+  .garr{width:44px;height:44px}   /* 44×44px touch target */
+  .gcount{min-width:56px}
+  /* the main photo enters from the navigation side and the outgoing one leaves to the other
+     (gallery.js sets data-de="d"/"e"); with reduced motion, transitions are already off */
+  .slide.af[data-de="d"]{transform:translateX(6%)}
+  .slide.af[data-de="e"]{transform:translateX(-6%)}
+  .garr:active{background:var(--mist)}   /* touch feedback */
+}
+/* swipe hint: slight nudge of the main photo, once per session (gallery.js) */
+@media (max-width:600px) and (prefers-reduced-motion:no-preference){
+  .gm.dica .slide.on{animation:g-dica 1.3s var(--ease) both}
+  @keyframes g-dica{0%,100%{transform:none}35%{transform:translateX(-24px)}65%{transform:translateX(4px)}}
+}
+
+/* ——— Home on mobile (≤600px only; desktop and tablet unchanged) ———
+   Clean photo with no text over it, text below the photo, one main call to action. */
+@media (max-width:600px){
+  /* hero */
+  .home .hero{margin-bottom:0}
+  /* hero photo: 4:3 crop of hero-desktop.jpg, full width. The whole boat stays in frame
+     and the "Ver embarcações" button fits on the first screen. Focal point in the HTML (--foco-celular). */
+  .home .hero-pic img{min-height:0;height:auto;aspect-ratio:4/3;object-position:var(--foco-celular,44% 50%)}
+  .home .hero .scrim{display:none}
+  .home .hero>.wrap{position:static!important}
+  .home .hero-in{position:static;height:auto!important;padding:24px 0 0;color:var(--ink)}
+  .home .hero-in .h1{font-size:clamp(31px,9vw,38px);line-height:1.08;max-width:none}
+  .home .hero-in p{margin-top:12px;font-size:16.5px;line-height:1.55;color:var(--ink-2)}
+  .home .dock-w{position:static;transform:none;margin-top:22px}
+  .home .dock{flex-direction:column;align-items:stretch;gap:8px;padding:0;border:0;background:none}
+  .home .dock strong{font:500 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .home .dock .meta{display:none}
+  .home .dock .btn{width:100%;height:52px}
+  /* trust strip: more compact, same information */
+  .home .trust>div,.home .trust>div+div{padding:18px 0}
+  .home .trust h2{font-size:21px;margin-bottom:2px}
+  .home .trust .meta{font-size:15px;line-height:1.5}
+  /* sections with regular spacing */
+  .home .sec{padding-block:72px}
+  .home .sec-head{margin-bottom:28px;align-items:baseline}
+  .home .sec .rule{margin-bottom:44px!important}
+  /* featured: one large highlight + two compact ones (photo left, details right) */
+  .home .pc{gap:24px}
+  .home .pc .fc-t{flex-direction:column;align-items:flex-start;gap:4px;margin-top:16px}
+  .home .pc .m .h3{font-size:28px}
+  .home .pc .price-md{font-size:22px;margin-top:6px}
+  .home .pc .s{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:16px;align-items:start;padding-top:24px;border-top:1px solid var(--line)}
+  .home .pc .s .fc-t{margin-top:0}
+  .home .pc .s .h3{font-size:20px;line-height:1.2}
+  .home .pc .s .meta{font-size:13.5px;line-height:1.45}
+  .home .pc .s .price{font-size:16px;margin-top:4px}
+  /* featured row (article.row, same markup as the catalog): compact on mobile;
+     the catalog is not affected (scoped to .home). */
+  .home .row{gap:20px;padding-block:24px 0}
+  .home .row-i{gap:0}
+  .home .row-i p.d{margin-top:10px}
+  .home .row-b{margin-top:20px}
+  /* buy or sell: 4:3 photos and tighter text */
+  .home #cv{margin-bottom:32px!important}
+  .home .sp .stack{aspect-ratio:4/3}
+  .home .sp .cap{margin-top:18px}
+  .home .sp p{margin:8px 0 14px;font-size:16px}
+  .home .sp+.sp{padding-top:32px;margin-top:32px}
+  /* contact */
+  .home .contact{gap:24px}
+  .home .contact .lead{font-size:17px}
+  .home .contact .btn{width:100%;height:52px}
+  /* on the Home, the Contact section comes right before the footer. On mobile each item appears
+     once: the WhatsApp button in Contact and the phone number in the footer. */
+  .home .contact .meta{display:none}
+  .home .ft-ct .btn-wa{display:none}
+}
+/* ===== Mobile (≤600px): touch targets and legibility =====
+   Touch targets: vertical padding + equal negative margin. The clickable area reaches ~44px high
+   while the drawing and page spacing stay identical (the text does not move).
+   Does not apply to the hero, menu, footer, gallery or sticky bar. */
+@media (max-width:600px){
+  main .more{padding-block:10px;margin-block:-10px}              /* "Ver todas", "Pedir mais informações", "Ir para o início": 44px touch target */
+  .crumb a{display:inline-block;padding-block:12px;margin-block:-12px}   /* "Início" / "Embarcações": ~44px touch target */
+  .aviso-demo a{display:inline-block;padding-block:12px;margin-block:-12px}
+  /* small text: labels, notices and notes slightly larger */
+  main .cap,.facts dt{font-size:13px}
+  .note{font-size:14.5px;line-height:1.55}
+  .panel .st{font-size:14px}
+  .panel small{font-size:14px}
+}
+/* ===== Mobile (≤600px): contact panel and sticky price bar =====
+   Panel: slightly more compact, same content and order.
+   Bar: main.js sets .barra-js on the page and adds .barra-on only once the top price has left
+   the screen and the contact panel is not visible. Without JS, the bar is always visible.
+   Tablet (601–960px) and desktop are unchanged. */
+@media (max-width:600px){
+  .panel{padding:24px 20px;gap:14px}
+  .barra-js .mbar{transform:translateY(100%);visibility:hidden;transition:transform var(--t-2) var(--ease),visibility 0s var(--t-2)}
+  .barra-js.barra-on .mbar{transform:none;visibility:visible;transition:transform var(--t-2) var(--ease)}
+  .mbar .btn{height:44px}   /* bar button: 44px touch target (fits the bar height) */
+}
+@media (max-width:400px){
+  /* on narrow phones a long boat name wraps to two lines and the bar grows to ~97px:
+     the footer keeps enough room so the bar never covers "Back to top" */
+  .com-barra .ft{padding-bottom:92px}
+}
+/* header on very narrow screens (≤360px): fits without clipping "Menu" (all pages) */
+@media (max-width:360px){
+  .hdr-in{gap:12px}
+  .nav{gap:10px}
+  .nav .btn-wa{padding:0 12px}
+  .mnu-b{gap:8px;padding:0}
+}
+/* ===== Mobile (≤600px): section spacing and heading hierarchy =====
+   One pattern for every page:
+   - section titles 28px; subsections 20px; boat name in listings 25px;
+   - 72px between main sections; 32px between inner blocks;
+   - with a section rule (.rule): 72px before it and 44px between it and the title;
+   - the section rule is slightly darker than inner lines (which are unchanged).
+   Desktop and tablet are unchanged. */
+@media (max-width:600px){
+  /* headings */
+  main .h2{font-size:28px}
+  main .row .h2,main .two .h3{font-size:25px}                /* boat name in listings (Home, catalog, related listings) */
+  .detail .h3{font-size:28px}
+  .detail .specs .h3,main .sp .h3,.home .trust h2{font-size:20px}
+  /* section divider: --ink at 30% (inner lines stay --line) */
+  main .rule{border-top-color:rgba(28,35,41,.3);margin-bottom:44px!important}
+  /* spacing between main sections */
+  main .wrap+.sec{padding-top:72px!important}
+  .detail{padding-block:72px}
+  .detail>div>section.rv{margin-top:72px!important}
+  .rule+.sec{padding-top:0!important}
+  /* inner blocks */
+  .specs{margin-top:32px}
+  .sec-head .more{white-space:nowrap;flex-shrink:0}
+  /* gallery: the control (‹ counter ›) moves off the photo to its own row below the three photos;
+     the caption follows. gallery.js moves the element on mobile only and restores it above 600px. */
+  .gal>.g-ctl{position:static;justify-content:space-between;margin-top:8px;padding:0;background:none;border-radius:0}
+  .gm.n1+.g-ctl{display:none}
+  .gal>.g-ctl+.gcap{margin-top:4px}
+}
+
+/* ===== Home featured carousel: one listing at a time =====
+   Each slide is a catalog row (article.hv.row), with unchanged text, photos and hierarchy.
+   Slides are stacked in the same grid cell, so the height does not change when switching and the
+   arrows stay under the finger. Cross-fade (like the gallery); with reduced motion the global rule
+   removes the transition. Without JS, all slides are shown in sequence without controls.
+   Arrows reuse the gallery style (.garr). Dots: 36×44px touch target each. */
+.car-ctl{display:none}
+.js .car-v{display:grid;grid-template-columns:minmax(0,1fr)}   /* column never wider than the screen (a slide's longest text does not widen the others) */
+.js .car-s{grid-area:1/1;transition:opacity var(--t-3) var(--ease-io),visibility 0s linear var(--t-3)}
+.js .car-s:not(.on){opacity:0;visibility:hidden}
+.js .car-s.on{transition:opacity var(--t-3) var(--ease-io),visibility 0s}
+.js .car .row{padding-bottom:24px}
+.js .car-ctl{display:flex;align-items:center;gap:4px}
+.car-dots{display:flex}
+.car-d{width:36px;height:44px;display:grid;place-items:center;padding:0;margin:0;background:transparent;border:0;border-radius:2px;cursor:pointer}
+.car-d::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--ink-2);transition:background var(--t-2),border-color var(--t-2)}
+.car-d[aria-current="true"]::before{background:var(--ink);border-color:var(--ink)}
+@media (hover:hover){ .car-d:hover::before{border-color:var(--ink)} }
+.car .garr{width:44px;height:44px}
+.car-st{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:600px){
+  .js .car-ctl{justify-content:space-between}   /* mobile: arrows at the ends, dots in the middle */
+}
+@media (max-width:360px){
+  /* very narrow screens: a long price and "Ver detalhes" may not fit side by side,
+     so the link can wrap below the price. Nothing changes above 360px. */
+  .car .row-b{flex-wrap:wrap;row-gap:8px}
+}

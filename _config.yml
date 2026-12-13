@@ -1,0 +1,4 @@
+# GitHub Pages (Jekyll) configuration.
+# The site is plain static HTML with no front matter, so Jekyll copies the files as they are.
+# Files and folders whose names start with "_" or "." are never published.
+# Files that must stay out of the repository are listed in .gitignore.

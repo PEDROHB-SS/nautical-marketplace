@@ -1,0 +1,21 @@
+# Editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# Backups and temporary files
+/backup*/
+/backups/
+/tmp/
+/temp/
+*.bak
+*.tmp
+*.orig
+*.swp
+*~
+
+# Operating system files
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.DS_Store

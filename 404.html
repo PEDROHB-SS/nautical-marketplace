@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada — Nautica</title>
+<meta name="robots" content="noindex">
+<!-- GitHub Pages serves this page for any missing URL, in any folder.
+     This snippet finds the site root (username.github.io/repository/ or a custom domain)
+     so styles, fonts and links work from anywhere. -->
+<script>
+(function () {
+  var partes = location.pathname.split('/');
+  var projeto = /\.github\.io$/.test(location.hostname) && partes[1] && ['embarcacoes', 'assets', '404.html'].indexOf(partes[1]) < 0;
+  document.write('<base href="' + (projeto ? '/' + partes[1] + '/' : '/') + '">');
+})();
+</script>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/css/main.css?v=5">
+<script>document.documentElement.className+=' js'</script>
+<script src="assets/js/main.js?v=2" defer></script>
+</head>
+<body>
+<div class="nx" id="topo">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hdr">
+    <div class="wrap hdr-in">
+      <a class="logo" href="./">Nautica</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="embarcacoes/">Embarcações</a>
+        <a href="./#comprar-vender">Comprar ou anunciar</a>
+        <a href="./#contato">Contato</a>
+        <a class="btn btn-sm btn-wa" href="./#contato" data-whatsapp><span class="hs">Falar no </span>WhatsApp</a>
+        <button class="mnu-b" type="button" aria-expanded="false" aria-controls="mnu"><span class="mnu-i" aria-hidden="true"></span>Menu</button>
+      </nav>
+    </div>
+    <div class="mnu" id="mnu">
+      <div class="mnu-in"><div class="wrap"><ul>
+        <li><a href="./">Início <i>→</i></a></li>
+        <li><a href="embarcacoes/">Embarcações <i>→</i></a></li>
+        <li><a href="./#comprar-vender">Comprar ou anunciar <i>→</i></a></li>
+        <li><a href="./#contato">Contato <i>→</i></a></li>
+      </ul></div></div>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <section class="sec">
+      <div class="wrap">
+        <div class="cap up" style="margin-bottom:10px">Erro 404</div>
+        <h1 class="h1 up d1" style="font-size:clamp(40px,4.6vw,64px)">Página não encontrada.</h1>
+        <p class="lead up d2" style="margin-top:16px">O endereço pode ter mudado ou a embarcação pode não estar mais disponível.</p>
+        <div class="up d3" style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px">
+          <a class="btn" href="embarcacoes/">Ver embarcações <span aria-hidden="true">→</span></a>
+          <a class="more" href="./">Ir para o início <i>→</i></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-grid">
+        <div class="ft-brand">
+          <a class="logo" href="./">Nautica</a>
+          <p>Intermediamos a venda de lanchas novas e usadas, com ficha completa e atendimento em todo o Brasil.</p>
+          <ul class="ft-selos" aria-label="Compromissos"><li>Ficha completa</li><li>Todo o Brasil</li><li>Contato direto</li></ul>
+        </div>
+        <nav class="ft-nav" aria-labelledby="ft-nav">
+          <h2 class="ft-h" id="ft-nav">Navegação</h2>
+          <ul>
+            <li><a href="./">Início</a></li>
+            <li><a href="embarcacoes/">Embarcações</a></li>
+            <li><a href="embarcacoes/">Quero comprar</a></li>
+            <li><a href="./#contato">Quero anunciar</a></li>
+          </ul>
+        </nav>
+        <div class="ft-ct">
+          <h2 class="ft-h">Contato</h2>
+          <p class="ft-lbl">Telefone e WhatsApp</p>
+          <p class="ft-tel">(18) 99699-9001</p>
+          <p class="ft-nota">Atendimento em todo o Brasil.</p>
+        </div>
+      </div>
+      <div class="ft-legal">
+        <p class="ft-copy">© <span data-ano>2026</span> Nautica. Todos os direitos reservados.</p>
+        <p class="ft-aviso">As embarcações pertencem a terceiros; a Nautica atua como intermediadora. Informações sujeitas a confirmação.</p>
+        <a href="#topo">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
