@@ -150,8 +150,8 @@ so visitors receive the new version:
   `_` or `.` are not published.
 - `404.html` is served by GitHub Pages for any missing URL.
 - In the repository settings, turn on **Enforce HTTPS** for the Pages site.
-- Before publishing, replace the `https://SEU-ENDERECO/` placeholder in the Open Graph tags
-  (`og:image`, `og:url`) with the final site address.
+- The site is published at <https://pedrohb-ss.github.io/nautical-marketplace/>. The Open Graph tags
+  (`og:image`, `og:url`) use absolute URLs under this address; update them if the address changes.
 
 ## License
 
