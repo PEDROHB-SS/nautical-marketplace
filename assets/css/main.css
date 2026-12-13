@@ -280,6 +280,39 @@ img.ph{display:block;object-fit:cover}
 .g-main.tocando .g-play:focus-visible .g-play-ic{opacity:1}
 .g-prog{position:absolute;left:0;right:0;bottom:0;z-index:1;height:3px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;opacity:0;pointer-events:none}
 .g-main.rodando .g-prog{opacity:1}
+/* expanded view (gallery.js): the main box itself goes full screen over a dark background. The photo
+   or video keeps its proportions (contain) inside the media area; the bands above and below hold the
+   close button and the controls, so nothing covers the picture. The page behind does not scroll. */
+.g-zoom{position:absolute;inset:0;z-index:1;display:block;width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
+.g-zoom[hidden],.g-amp[hidden]{display:none}
+.gal .g-zoom:focus-visible{outline:2px solid var(--blue);outline-offset:-6px}
+.g-amp{position:absolute;top:16px;right:16px;z-index:3;width:44px;height:44px;display:grid;place-items:center;padding:0;margin:0;border:0;border-radius:3px;background:rgba(255,255,255,.94);color:var(--ink);cursor:pointer;transition:background var(--t-1)}
+@media (hover:hover){ .g-amp:hover{background:var(--mist)} }
+.g-amp .ic-fechar,.g-main.aberta .g-amp .ic-amp{display:none}
+.g-main.aberta .g-amp .ic-fechar{display:block}
+html.g-aberta{overflow:hidden}
+.gm.aberta::before{content:"";grid-row:1/3;aspect-ratio:3/2;background:var(--mist)}
+.g-main.aberta{
+  --a-t:calc(68px + env(safe-area-inset-top,0px)); --a-b:calc(76px + env(safe-area-inset-bottom,0px));
+  --a-l:max(24px,env(safe-area-inset-left,0px)); --a-r:max(24px,env(safe-area-inset-right,0px));
+  position:fixed;inset:0;z-index:100;aspect-ratio:auto;background:#111518;touch-action:none;overscroll-behavior:contain;
+  animation:g-abrir var(--t-1) var(--ease)
+}
+@keyframes g-abrir{from{opacity:0}}
+.g-main.aberta .slide,.g-main.aberta .g-video{inset:var(--a-t) var(--a-r) var(--a-b) var(--a-l)}
+.g-main.aberta .g-video{width:calc(100% - var(--a-l) - var(--a-r));height:calc(100% - var(--a-t) - var(--a-b));background:#111518}
+.g-main.aberta .g-prog{left:var(--a-l);right:var(--a-r);bottom:var(--a-b)}
+.g-main.aberta .g-amp{top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px))}
+.g-main.aberta .g-ctl{right:auto;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}
+.g-main.aberta .garr{width:44px;height:44px}   /* 44×44px touch targets in the expanded view */
+/* short landscape screens (phones turned sideways): the picture takes the full height; the close
+   button and the controls (stacked) sit in the side margins */
+@media (max-height:500px){
+  .g-main.aberta{--a-t:env(safe-area-inset-top,0px);--a-b:env(safe-area-inset-bottom,0px);--a-l:max(68px,env(safe-area-inset-left,0px));--a-r:max(68px,env(safe-area-inset-right,0px))}
+  .g-main.aberta .g-ctl{flex-direction:column;padding:2px;left:auto;right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:none}
+  .g-main.aberta .gcount{min-width:0;font-size:13px}
+  .g-main.aberta .g-amp{top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
+}
 
 /* without JavaScript: photos are listed in sequence */
 .galeria-fotos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
@@ -437,6 +470,12 @@ img.ph{display:block;object-fit:cover}
   .slide.af[data-de="d"]{transform:translateX(6%)}
   .slide.af[data-de="e"]{transform:translateX(-6%)}
   .garr:active{background:var(--mist)}   /* touch feedback */
+  .g-amp{top:8px;right:8px}
+  .gm.aberta::before{grid-column:1/-1;grid-row:auto}
+}
+/* expanded view on phones held upright: the picture uses the full width */
+@media (max-width:600px) and (min-height:501px){
+  .g-main.aberta{--a-t:calc(60px + env(safe-area-inset-top,0px));--a-b:calc(72px + env(safe-area-inset-bottom,0px));--a-l:env(safe-area-inset-left,0px);--a-r:env(safe-area-inset-right,0px)}
 }
 /* swipe hint: slight nudge of the main photo, once per session (gallery.js) */
 @media (max-width:600px) and (prefers-reduced-motion:no-preference){

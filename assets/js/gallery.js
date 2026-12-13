@@ -9,7 +9,11 @@
    Videos: an <li data-video="…mp4"> (with its cover <img>) is one more item in the same sequence.
    Its cover shows like a photo, marked with a play icon; the <video> is only created and the file
    only requested when the visitor presses play. Always muted, no native controls (so no volume
-   button), inline on phones; changing item stops it and drops the download. */
+   button), inline on phones; changing item stops it and drops the download.
+   Expanded view: clicking the main photo (or the corner button of a video) turns the main box itself
+   into a full-screen viewer over a dark background. Same slides, same single <video>, same controls:
+   nothing is copied or reloaded, so a video keeps its time and its play/pause state. Esc, the close
+   button, arrows and swipes work as in the gallery; the page behind does not scroll. */
 (function () {
   'use strict';
 
@@ -83,6 +87,20 @@
     barra.setAttribute('aria-hidden', 'true');
     principal.appendChild(barra);
   }
+  // expanded view: an invisible button over the photo (the photo itself is what gets clicked) and a
+  // small corner button: "expand" on video items, "close" while the view is open
+  var zoom = document.createElement('button');
+  zoom.className = 'g-zoom';
+  zoom.type = 'button';
+  principal.appendChild(zoom);
+  var amp = document.createElement('button');
+  amp.className = 'g-amp';
+  amp.type = 'button';
+  amp.innerHTML =
+    '<svg class="ic-amp" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"></path></svg>' +
+    '<svg class="ic-fechar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
+  principal.appendChild(amp);
+  var aberta = false;
   var ctl = document.createElement('div');
   ctl.className = 'g-ctl';
   ctl.innerHTML =
@@ -110,9 +128,9 @@
   lista.hidden = true;
 
   // mobile (≤600px): the controls move off the main photo to their own row, below the
-  // three photos and before the caption; above 600px they go back to the photo corner
+  // three photos and before the caption; above 600px (and in the expanded view) they stay on the photo
   function lugarDoControle() {
-    if (cel.matches) { if (ctl.parentNode !== gal) gal.insertBefore(ctl, cap); }
+    if (cel.matches && !aberta) { if (ctl.parentNode !== gal) gal.insertBefore(ctl, cap); }
     else if (ctl.parentNode !== principal) principal.appendChild(ctl);
   }
   lugarDoControle();
@@ -137,6 +155,10 @@
       setaProx.setAttribute('aria-label', fotos[mod(i + 1)].video ? 'Próximo vídeo' : 'Próxima foto');
     }
     cap.textContent = legenda(i);
+    zoom.hidden = aberta || !!fotos[i].video;
+    zoom.setAttribute('aria-label', 'Ampliar foto ' + (i + 1) + ' de ' + N);
+    amp.hidden = !aberta && !fotos[i].video;
+    amp.setAttribute('aria-label', aberta ? 'Fechar visualização ampliada' : 'Ampliar vídeo ' + fotos[i].num);
     posicoes.forEach(function (p) {
       if (!p.desloc) return;
       var k = mod(i + p.desloc);
@@ -190,9 +212,13 @@
     dir = dir < 0 ? -1 : 1;
     i = mod(k);
     var minha = ++vez;
-    // keyboard focus on the play button: hand it to the arrow of the same direction before the
-    // button hides, so focus never falls back to the page and the arrows keep working
-    if (tocador && document.activeElement === tocador) (dir < 0 ? setaAnt : setaProx).focus();
+    // keyboard focus on a button that is about to hide (play; photo expand when the next item is a
+    // video; video expand when the next is a photo): hand it to the arrow of the same direction, so
+    // focus never falls back to the page and the arrows keep working
+    var foco = document.activeElement;
+    if ((tocador && foco === tocador) || (foco === zoom && fotos[i].video) || (foco === amp && !aberta && !fotos[i].video)) {
+      (dir < 0 ? setaAnt : setaProx).focus();
+    }
     pararVideo();
     if (tocador) tocador.hidden = true;
     rotulos();
@@ -303,6 +329,59 @@
     else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1, -1); }
   });
 
+  /* ——— expanded view ——— */
+  var inertes = [], gesto = 0;
+  function abrir() {
+    if (aberta) return;
+    aberta = true;
+    // the gallery's finished entrance animation would keep the fixed viewer inside the gallery box
+    gal.classList.remove('up');
+    gm.classList.add('aberta');   // a placeholder keeps the gallery's place on the page behind
+    principal.classList.add('aberta');
+    principal.setAttribute('role', 'dialog');
+    principal.setAttribute('aria-modal', 'true');
+    principal.setAttribute('aria-label', 'Visualização ampliada');
+    document.documentElement.classList.add('g-aberta');   // the page behind does not scroll
+    lugarDoControle();
+    // everything else on the page leaves keyboard and screen reader reach while the view is open
+    for (var el = principal; el.parentNode && el !== document.body; el = el.parentNode) {
+      Array.prototype.forEach.call(el.parentNode.children, function (s) {
+        if (s !== el && s.tagName !== 'SCRIPT' && !s.hasAttribute('inert')) { s.setAttribute('inert', ''); inertes.push(s); }
+      });
+    }
+    rotulos();
+    amp.focus({ preventScroll: true });
+  }
+  function fechar() {
+    if (!aberta) return;
+    aberta = false;
+    inertes.forEach(function (s) { s.removeAttribute('inert'); });
+    inertes = [];
+    principal.classList.remove('aberta');
+    gm.classList.remove('aberta');
+    ['role', 'aria-modal', 'aria-label'].forEach(function (a) { principal.removeAttribute(a); });
+    document.documentElement.classList.remove('g-aberta');
+    lugarDoControle();
+    rotulos();
+    // focus returns to the gallery, on the expand button of the item now shown (the one that opened
+    // the view, unless the visitor moved to an item of the other kind)
+    (fotos[i].video ? amp : zoom).focus({ preventScroll: true });
+  }
+  zoom.addEventListener('click', function () {
+    if (Date.now() - gesto < 500) return;   // the end of a swipe is not a click on the photo
+    abrir();
+  });
+  amp.addEventListener('click', function () { if (aberta) fechar(); else abrir(); });
+  document.addEventListener('keydown', function (e) {
+    if (!aberta) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); fechar(); return; }
+    // arrows also work when focus is not inside the gallery (e.g. after clicking the dark background);
+    // inside it, the gallery's own handler already takes them
+    if (gal.contains(e.target) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); ir(i + 1, 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1, -1); }
+  });
+
   /* ——— touch: a horizontal swipe changes the photo ———
      Only horizontal gestures count (over 40px and more horizontal than vertical), so scrolling
      the page never changes the photo. On mobile, the main photo follows the finger. */
@@ -335,6 +414,7 @@
     if (x0 == null || !t) { soltar(); return; }
     var dx = t.clientX - x0, dy = t.clientY - y0;
     x0 = null;
+    if (arrastando || Math.abs(dx) > 8) gesto = Date.now();
     soltar();
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) ir(i + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
   }, { passive: true });
